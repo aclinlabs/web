@@ -42,6 +42,10 @@ export default function PopupBanner() {
 
   if (!visible || !popup || onOwnLinkPage) return null;
 
+  // Sin contenido, el popup es solo la imagen (un afiche): se muestra entera,
+  // sin recortar, y el titulo queda como texto alternativo.
+  const soloImagen = Boolean(popup.imagen) && !popup.contenido?.trim();
+
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4">
       {/*
@@ -59,9 +63,14 @@ export default function PopupBanner() {
         </button>
 
         {popup.imagen && (
-          <img src={popup.imagen} alt={popup.titulo} className="w-full h-36 sm:h-48 object-cover shrink-0" />
+          <img
+            src={popup.imagen}
+            alt={popup.titulo}
+            className={soloImagen ? "w-full min-h-0 flex-1 object-contain" : "w-full h-36 sm:h-48 object-cover shrink-0"}
+          />
         )}
 
+        {!soloImagen && (
         <div
           className={`flex-1 min-h-0 overflow-y-auto overscroll-contain px-6 pt-6 text-center ${
             href ? "pb-4" : "pb-6"
@@ -74,9 +83,10 @@ export default function PopupBanner() {
             {formatearWhatsapp(popup.contenido)}
           </div>
         </div>
+        )}
 
         {href && (
-          <div className="shrink-0 px-6 pb-6">
+          <div className={`shrink-0 px-6 pb-6 ${soloImagen ? "pt-4" : ""}`}>
             <a
               href={href}
               onClick={() => setVisible(false)}
