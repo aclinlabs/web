@@ -106,7 +106,7 @@ export default async function HomePage() {
             {/* Cards */}
             <div className="md:w-[48%] px-8 md:pl-0 md:pr-0 py-8 md:py-16 flex flex-col gap-4 justify-center md:items-end relative z-10 md:translate-x-[80px]">
               {[
-                { icon: MapPin, title: "21 Sucursales", desc: "Estamos presentes por toda la región\npara estar siempre cerca de usted." },
+                { icon: MapPin, title: `${sucursales.length} Sucursales`, desc: "Estamos presentes por toda la región\npara estar siempre cerca de usted." },
                 { icon: Baby, title: "Enfermeras Pediátricas", desc: "Profesionales con experiencia en cuidado infantil." },
                 { icon: FlaskConical, title: "+400 Exámenes", desc: "Amplia gama de exámenes para monitorear su salud." },
               ].map(({ icon: Icon, title, desc }) => (
